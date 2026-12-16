@@ -16,7 +16,7 @@ Account type: music
 - **Followers (roughly):**
 - **Genre and scene, in the words fans search:** (e.g. "Amapiano, private school")
 - **Label or crew:**
-- **Where I am from:** (the city or area I rep)
+- **Where I am from:** (Soweto, Johannesburg)
 - **Who I am making it for:** (be specific: "Amapiano fans 18 to 30 in Gauteng
   who know every DJ's set", not "music lovers")
 - **What I want from Instagram, in order:** (followers / streams / bookings / collabs)
