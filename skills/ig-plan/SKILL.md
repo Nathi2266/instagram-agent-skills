@@ -12,6 +12,15 @@ description: >-
 The control room. Everything else in this pack executes; this decides what gets
 executed. Run it once a week, on the same day.
 
+## Music accounts
+
+If `voice.md` says `Account type: music`, use the music mix in
+`../ig-music/SKILL.md` instead of Proof / Teach / Opinion / Story / Offer:
+Skit, Song moment, Studio, Collab, and Drop around a release. Each week has a
+focus song rotated from the catalogue in `voice.md`, and every reel that week
+uses it. Log the song per post. The engagement list becomes genre accounts,
+peers to collab with, and DJs, dancers or pages who could use the song.
+
 ## Input
 
 If `~/.claude/instagram/voice.md`, `swipe.md` and `log.md` exist, read them.

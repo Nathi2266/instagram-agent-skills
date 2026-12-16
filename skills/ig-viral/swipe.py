@@ -34,13 +34,17 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOOKS = os.path.join(HERE, "..", "ig-reel", "hooks.json")
+MUSIC_HOOKS = os.path.join(HERE, "..", "ig-music", "music-hooks.json")
 WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
 
 try:                                              # optional: score the hooks too
     sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
     from hookscore import run as score_hook       # noqa: E402
+    from hookscore import load_music              # noqa: E402
 except Exception:                                 # ig-viral copied on its own
     score_hook = None
+    load_music = None
+MUSIC = None                                      # set by --music
 
 
 def load_formulas(path):
@@ -91,6 +95,18 @@ def read_rows(path):
     return rows
 
 
+def load_music_formulas(path):
+    """Music formulas (#27 on), walked before the core 26. [] if missing."""
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return []
+    by_id = {h["id"]: h for h in d["hooks"]}
+    order = d.get("classify_order") or sorted(by_id)
+    return [(by_id[i]["id"], by_id[i]["name"],
+             re.compile(by_id[i]["match"], re.IGNORECASE)) for i in order if i in by_id]
+
+
 def analyse(rows, formulas):
     used_median = any(r.get("median") for r in rows)
     for r in rows:
@@ -100,7 +116,7 @@ def analyse(rows, formulas):
         r["formula_id"], r["formula"] = classify(r["hook"], formulas)
         r["words"] = len(WORD_RE.findall(r["hook"]))
         if score_hook:
-            _, overall, verdict, _ = score_hook(r["hook"])
+            _, overall, verdict, _ = score_hook(r["hook"], MUSIC)
             r["hook_score"], r["hook_verdict"] = round(overall, 1), verdict
         else:
             r["hook_score"], r["hook_verdict"] = None, None
@@ -177,6 +193,8 @@ def main():
     ap.add_argument("--hooks", default=HOOKS, help="path to ig-reel/hooks.json")
     ap.add_argument("--out", help="also write the swipe file as markdown here")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--music", action="store_true",
+                    help="music niche: add the ig-music formulas (#27 on) and score hooks in music mode")
     args = ap.parse_args()
 
     rows = read_rows(args.input)
@@ -185,6 +203,14 @@ def main():
               file=sys.stderr)
         sys.exit(2)
     formulas = load_formulas(args.hooks)
+    if args.music:
+        global MUSIC
+        extra = load_music_formulas(MUSIC_HOOKS)
+        if not extra:
+            print("note: ig-music/music-hooks.json not found, music formulas not named.",
+                  file=sys.stderr)
+        formulas = extra + (formulas or [])
+        MUSIC = load_music() if load_music else None
     a = analyse(rows, formulas)
     if not formulas:
         print("note: hooks.json not found, formulas not named. Pass --hooks.", file=sys.stderr)

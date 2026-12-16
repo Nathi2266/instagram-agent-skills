@@ -446,3 +446,24 @@ Sibling repo, same idea for LinkedIn:
 ## License
 
 MIT, Jake's license, kept as is. Take it, change it, ship it.
+
+## The music layer (`music-niche` branch)
+
+A 14th skill, `/ig-music`, for artists, producers and DJs. It does not replace
+the other thirteen; it tells them what to do differently when `voice.md` says
+`Account type: music`:
+
+- **Nine music hook formulas**, #27 to #35, in
+  [`skills/ig-music/music-hooks.json`](skills/ig-music/music-hooks.json).
+  They come from an Amapiano sample of 13 outlier reels across 10 accounts,
+  and each one carries the evidence it came from.
+- **A music mode for the hook scorer and the swipe file:**
+  `hookscore.py --music` and `swipe.py --music`. Scene words, places, local
+  words and song titles count as concrete.
+- **Music versions of the plan, caption, story and profile skills:** a weekly
+  focus-song rotation, captions that name the song and send people to Spotify,
+  release stories, and an artist profile rubric.
+- **A music voice template:** [`templates/voice-music.md`](templates/voice-music.md).
+
+Without `voice.md` saying it is a music account, nothing in the core pack
+changes.

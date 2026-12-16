@@ -16,6 +16,15 @@ reel, and it gets about three seconds to answer one question: is there more of
 that here, and is it for me. Get that answer right and more of the people who
 land on it follow. That is the whole job of this skill.
 
+## Music accounts
+
+If `voice.md` says `Account type: music`, score against
+`../ig-music/rubric-artist.json` instead of `rubric.json`.
+- **Pinned three:** the best song moment, the best skit and the studio proof.
+- **Highlights:** named for songs and moments.
+- **Song audio:** use the official track, not "Original audio".
+- **Collab invitations:** accept them so the post lands on the grid.
+
 ## Input
 
 If this session has a browser connected (Claude in Chrome or the app's own

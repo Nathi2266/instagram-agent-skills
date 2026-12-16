@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "note": "Read by `hookscore.py --music` and `swipe.py --music`. The core scorer rewards numbers, money and negation, which is right for a talking-head business reel and wrong for music: 'New Age Soundcheck' and 'POV: my roommate practicing for his gig' have none of those and both beat their accounts more than ten times. In music mode these words count as concrete (`scene`, `places`, `local`) or as tension (`tension`). Add your own song titles to `songs` and your collaborators to `people`; they count as concrete too. Edit freely.",
+  "songs": ["Wololo", "Tip Toe"],
+  "people": ["Black Element", "moshkha"],
+  "scene": [
+    "amapiano", "piano", "log drum", "logdrum", "private school", "sgija", "3 step", "gqom", "kwaito",
+    "fl studio", "ableton", "daw", "piano roll", "preset", "midi", "808", "bassline", "shaker", "vocal chop",
+    "beat", "beats", "producer", "producers", "dj", "deejay", "gig", "set", "groove", "soundcheck", "snippet",
+    "verse", "hook", "chorus", "freestyle", "studio", "headphones", "speaker", "spotify", "pre-save", "presave",
+    "stems", "acapella", "remix", "feature", "collab", "single", "ep", "album", "drop", "release",
+    "amapiano fan", "dance", "dancers", "tezember", "december", "festive"
+  ],
+  "places": [
+    "mzansi", "sa", "south africa", "jozi", "joburg", "johannesburg", "pitori", "pretoria", "midrand", "soweto",
+    "durban", "kasi", "ekasi", "township", "tembisa", "alex", "mamelodi", "soshanguve", "kzn", "gauteng", "limpopo",
+    "cape town", "ekhaya", "taxi", "spaza", "shisanyama", "tavern", "groove"
+  ],
+  "local": [
+    "eish", "yoh", "yho", "haibo", "sharp", "sho", "aweh", "heita", "mara", "manje", "kanti", "shame", "lekker",
+    "bra", "bru", "mfethu", "mngani", "chomi", "gogo", "mama", "baba", "ngiyabona", "ngiyakuthanda", "ayikho",
+    "hhayi", "yebo", "cha", "angazi", "kodwa", "phela", "ngempela", "sawubona", "unjani", "hamba", "woza", "nje"
+  ],
+  "tension": [
+    "pov", "be like", "scared", "nervous", "embarrassing", "broke", "rejected", "ignored", "blocked", "left on read",
+    "friday", "tonight", "tomorrow", "finally", "still", "again", "until", "till", "recognition", "nobody", "day",
+    "mom", "gogo", "landlord", "neighbour", "neighbor", "girlfriend", "family", "when", "meet", "versus", "vs",
+    "drops", "dropping", "out now", "pre-save", "first time", "last time", "mad", "flawless", "hard", "insane"
+  ]
+}

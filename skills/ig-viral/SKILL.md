@@ -32,6 +32,15 @@ The scripts sit in this skill's folder, normally
 `~/.claude/skills/ig-viral/`. `swipe.py` also reads `../ig-reel/hooks.json`,
 so keep the skill folders side by side.
 
+## Music accounts
+
+If `voice.md` says `Account type: music`, or the niche is a music genre, read
+`../ig-music/SKILL.md` first.
+- **Accounts:** pick them by the music split there (direct, scene comedy and dancers, the genre's stars).
+- **Capture:** each reel's `audio` and `format` as well as its hook. Note audio uses on song reels.
+- **Rank:** run `swipe.py --music`, which adds formulas #27 to #35 and scores hooks in music mode.
+- **Scripts:** at least one of the three uses the artist's own song.
+
 ## What it needs: a browser Claude can read
 
 Instagram has no API for this, so the skill reads reels the way a person
