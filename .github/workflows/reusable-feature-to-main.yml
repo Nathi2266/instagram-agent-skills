@@ -1,0 +1,236 @@
+name: Reusable Feature to Main
+
+on:
+  workflow_call:
+    inputs:
+      source_branch:
+        description: Feature branch to validate
+        type: string
+        required: true
+      base_branch:
+        description: Target branch
+        type: string
+        required: false
+        default: main
+      test_command:
+        description: Optional repository test/build command
+        type: string
+        required: false
+        default: ""
+      enable_auto_merge:
+        description: Enable auto-merge after validation
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+concurrency:
+  group: feature-to-main-${{ github.repository }}-${{ inputs.source_branch }}
+  cancel-in-progress: false
+
+jobs:
+  feature-to-main:
+    name: Feature to Main Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout application repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_branch }}
+          fetch-depth: 0
+
+      - name: Checkout reusable CI toolkit
+        uses: actions/checkout@v4
+        with:
+          repository: Nathi2266/instagram-agent-skills
+          ref: v1
+          path: .github-ci-toolkit
+          fetch-depth: 1
+
+      - name: Configure Git
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Validate branch names
+        shell: bash
+        env:
+          SOURCE: ${{ inputs.source_branch }}
+          BASE: ${{ inputs.base_branch }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$SOURCE" || -z "$BASE" ]]; then
+            echo "::error::Source and base branches are required."
+            exit 1
+          fi
+          if [[ "$SOURCE" == "$BASE" ]]; then
+            echo "::error::Source and base cannot be identical."
+            exit 1
+          fi
+          git check-ref-format "refs/heads/$SOURCE"
+          git check-ref-format "refs/heads/$BASE"
+          git fetch origin \
+            "+refs/heads/$SOURCE:refs/remotes/origin/$SOURCE"
+          git fetch origin \
+            "+refs/heads/$BASE:refs/remotes/origin/$BASE"
+
+      - name: Create or locate Pull Request
+        id: pull_request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE: ${{ inputs.source_branch }}
+          BASE: ${{ inputs.base_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PR_NUMBER=$(gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --head "$SOURCE" \
+            --base "$BASE" \
+            --state open \
+            --json number \
+            --jq '.[0].number // empty')
+
+          if [[ -z "$PR_NUMBER" ]]; then
+            gh pr create \
+              --repo "$GITHUB_REPOSITORY" \
+              --head "$SOURCE" \
+              --base "$BASE" \
+              --title "Merge $SOURCE into $BASE" \
+              --body "$(cat <<EOF
+          ## Automated Feature Branch Pull Request
+
+          **Source:** \`$SOURCE\`
+          **Target:** \`$BASE\`
+
+          This pull request was generated automatically.
+
+          ### Validation
+          - Merge compatibility check
+          - Conflict diagnostics
+          - Configured tests and build checks
+
+          ### Approval
+          Human approval is required before merging.
+          See the automated CI report below for validation results.
+          EOF
+          )"
+            PR_NUMBER=$(gh pr list \
+              --repo "$GITHUB_REPOSITORY" \
+              --head "$SOURCE" \
+              --base "$BASE" \
+              --state open \
+              --json number \
+              --jq '.[0].number // empty')
+          fi
+
+          if [[ -z "$PR_NUMBER" ]]; then
+            echo "::error::Could not create or locate the PR."
+            exit 1
+          fi
+
+          echo "number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "Pull Request: #$PR_NUMBER"
+
+      - name: Validate merge and execute tests
+        id: validation
+        continue-on-error: true
+        env:
+          SOURCE_BRANCH: ${{ inputs.source_branch }}
+          BASE_BRANCH: ${{ inputs.base_branch }}
+          TEST_COMMAND: ${{ inputs.test_command }}
+        shell: bash
+        run: |
+          python3 .github-ci-toolkit/.github/scripts/conflict_report.py \
+            --source "$SOURCE_BRANCH" \
+            --base "$BASE_BRANCH" \
+            --test-command "$TEST_COMMAND" \
+            --report "$RUNNER_TEMP/conflict-report.md"
+
+      - name: Publish report to Pull Request
+        if: always() && steps.pull_request.outputs.number != ''
+        uses: actions/github-script@v7
+        env:
+          REPORT_PATH: ${{ runner.temp }}/conflict-report.md
+          PR_NUMBER: ${{ steps.pull_request.outputs.number }}
+          VALIDATION_OUTCOME: ${{ steps.validation.outcome }}
+        with:
+          script: |
+            const fs = require("fs");
+            const marker = "<!-- FEATURE-TO-MAIN-REPORT -->";
+            const report = fs.existsSync(process.env.REPORT_PATH)
+              ? fs.readFileSync(process.env.REPORT_PATH, "utf8")
+              : "# Validation report\n\nNo report was generated.";
+            const body = [
+              marker,
+              "## Automated CI/CD Validation",
+              "",
+              `**Pipeline result:** ${process.env.VALIDATION_OUTCOME}`,
+              "",
+              report
+            ].join("\n");
+            const { owner, repo } = context.repo;
+            const issue_number = Number(process.env.PR_NUMBER);
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number, per_page: 100 }
+            );
+            const existing = comments.find(comment =>
+              comment.body?.includes(marker) &&
+              comment.user?.type === "Bot"
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body
+              });
+            }
+
+      - name: Upload diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-to-main-report
+          path: ${{ runner.temp }}/conflict-report.md
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Enable GitHub Auto-merge
+        if: >-
+          success() &&
+          steps.validation.outcome == 'success' &&
+          inputs.enable_auto_merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.pull_request.outputs.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh pr merge "$PR_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --auto \
+            --squash
+
+      - name: Fail pipeline if validation failed
+        if: always() && steps.validation.outcome != 'success'
+        shell: bash
+        run: |
+          echo "::error::Feature branch validation failed."
+          echo "Review the Pull Request diagnostic report."
+          exit 1
