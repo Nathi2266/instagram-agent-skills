@@ -1,0 +1,39 @@
+
+name: Feature Branch Automation
+
+on:
+  push:
+    branches:
+      - "**"
+      - "!main"
+
+  workflow_dispatch:
+    inputs:
+      source_branch:
+        description: "Existing feature branch to process"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+jobs:
+  feature-to-main:
+    uses: Nathi2266/instagram-agent-skills/.github/workflows/reusable-feature-to-main.yml@v1
+
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+
+    with:
+      source_branch: ${{ inputs.source_branch || '' }}
+      base_branch: main
+
+      # Configure this for the destination repository.
+      # Leave empty to use Git whitespace validation only.
+      test_command: ""
+
+      enable_auto_merge: true
