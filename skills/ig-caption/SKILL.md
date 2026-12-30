@@ -25,6 +25,16 @@ It prints the caption the way the feed prints it: the first 125 characters in a
 box, everything else behind the tap. Read that box before you read anything
 else you wrote.
 
+## Music accounts
+
+If `voice.md` says `Account type: music`, a song reel is always Job A (see
+`../ig-music/SKILL.md`).
+- **Line one:** one real sentence in the artist's own mix of languages.
+- **Line two:** the song name.
+- **The ask:** one, a follow or Spotify via the bio.
+- **Tags:** three to five specific tags (genre, scene, song). No #fyp, #explorepage or #reelz.
+- **The linter:** pass the genre and the song name to `caption.py --keywords`.
+
 ## First, decide which job this caption has
 
 This is the decision that ruins captions when it is skipped.

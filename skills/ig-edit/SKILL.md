@@ -51,6 +51,25 @@ films:
 
 ---
 
+## Music accounts
+
+If `voice.md` says `Account type: music`, read `../ig-music/SKILL.md` first.
+It changes three things in the edit:
+
+- **The music is the artist's own song, added in Instagram's music picker.**
+  Export the edit silent (SFX on the cuts can stay in the file; Instagram
+  mixes them under the picked song). Cut on the song's beat and tell the user
+  the start time in the song that the cuts were timed to.
+- **Every edit ends with the UMB logo in the footer**, bottom middle, on every
+  frame: `python3 ../ig-music/brand/add_logo.py edit.mp4 final.mp4`. It is
+  the last step before export, and it goes on once.
+- **The logo is the one exception to the safe zone.** The artist chose the
+  footer for it on purpose, so it sits below y=1440 even though the caption
+  and username partly cover it in the feed. Everything else, every text card
+  and graphic, still stays inside the safe zone.
+
+---
+
 ## Step 0: Edit research (before choosing an archetype)
 
 A script gets written to a niche. An edit gets written to what is *actually
@@ -276,6 +295,10 @@ checked, the edit is not done. The muted first-watch test is the last item and
 the most important one — watch the entire reel at 1.5x speed with the sound
 completely off and ask: "Is every beat clear? Does the text tell the story
 without the voice?" If the answer is no, the text needs work.
+
+For a music account, one more item comes right before export: the UMB logo is
+in the footer, bottom middle, on every frame (`../ig-music/brand/add_logo.py`),
+and only once.
 
 ---
 
