@@ -18,6 +18,13 @@ a conversation in one move.
 Nobody outside your followers sees these, so the job is completely different:
 depth, not reach.
 
+## Music accounts
+
+If `voice.md` says `Account type: music`, stories run off the music (see
+`../ig-music/SKILL.md`).
+- **Around a release:** countdown, studio snippet, a poll between two hooks of the song, then the Spotify or pre-save link sticker.
+- **The rest of the time:** a question box, and a reshare of every reel someone made with the sound.
+
 ## The daily shape
 
 Three to seven frames a day. Beyond about seven, the tap-forward rate climbs

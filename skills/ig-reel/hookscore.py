@@ -28,10 +28,18 @@ Usage
   python3 hookscore.py --hook "I lost $18,000 on one missing contract."
   pbpaste | python3 hookscore.py -
   python3 hookscore.py hooks.txt --json
+  python3 hookscore.py hooks.txt --music      # music accounts, see ig-music
+
+Music mode (--music) reads ../ig-music/lexicon.json. A music hook rarely has
+a number or a price in it, so in music mode song titles, scene words (log
+drum, FL Studio, soundcheck), places (Pitori, Soweto) and local words
+(eish, haibo) count as concrete, and comedy tension (POV, be like, Friday,
+scared) counts as stakes. Without --music nothing changes.
 """
 
 import argparse
 import json
+import os
 import re
 import statistics
 import sys
@@ -115,6 +123,38 @@ DEALBREAKERS = [
 ]
 
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+MUSIC_LEXICON = os.path.join(HERE, "..", "ig-music", "lexicon.json")
+
+
+def load_music(path=MUSIC_LEXICON):
+    """Phrase lists for music mode, lowercased. None if the file is missing."""
+    try:
+        d = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return None
+    concrete = [w.lower() for k in ("songs", "people", "scene", "places", "local")
+                for w in d.get(k, [])]
+    return {"concrete": concrete, "tension": [w.lower() for w in d.get("tension", [])]}
+
+
+def phrase_hits(text, phrases):
+    low = text.lower()
+    return sorted({p for p in phrases
+                   if re.search(r"(?<![a-z0-9])" + re.escape(p) + r"(?![a-z0-9])", low)})
+
+
+def first_phrase_word(text, phrases):
+    """Word index where the earliest phrase from the list starts, or None."""
+    low = text.lower()
+    best = None
+    for p in phrases:
+        m = re.search(r"(?<![a-z0-9])" + re.escape(p) + r"(?![a-z0-9])", low)
+        if m and (best is None or m.start() < best):
+            best = m.start()
+    return None if best is None else len(WORD_RE.findall(low[:best]))
+
+
 def clamp(n):
     return max(0.0, min(100.0, n))
 
@@ -141,12 +181,16 @@ def check_length(text):
     return clamp(score), f"{n} words, {chars} chars, ~{secs:.1f}s spoken (want 5-12 words)"
 
 
-def check_specificity(text):
+def check_specificity(text, music=None):
     """One concrete thing beats three abstract ones."""
     nums = [n.strip() for n in NUMBER_RE.findall(text) if n.strip()]
     propers = set(PROPER_RE.findall(text))
     low = [w.lower().strip("'’") for w in words(text)]
     spoken = [w for w in low if w in SPOKEN_NUMBERS or w in MONEY_WORDS]
+    if music:
+        scene = [p for p in phrase_hits(text, music["concrete"])
+                 if not any(p.lower() == q.lower() for q in propers)]
+        spoken += scene
     hits = len(nums) + len(propers) + len(spoken)
     score = 15.0 if hits == 0 else clamp(45 + hits * 30)
     found = ", ".join(nums[:2] + sorted(propers)[:2] + spoken[:2])
@@ -154,10 +198,12 @@ def check_specificity(text):
                    " - no number, no name, nothing checkable"))
 
 
-def check_stakes(text):
+def check_stakes(text, music=None):
     """Tension, cost, negation. Something the viewer might lose."""
     w = [x.lower().strip("'’") for x in words(text)]
     hits = [x for x in w if x in STAKES]
+    if music:
+        hits += phrase_hits(text, music["tension"])
     markers = sorted(set(hits))
     if re.search(r"\$\s?\d", text):
         markers.append("a price")
@@ -168,7 +214,7 @@ def check_stakes(text):
     return clamp(score), detail
 
 
-def check_frontload(text):
+def check_frontload(text, music=None):
     """The interesting word cannot be in position nine."""
     w = words(text)
     if not w:
@@ -189,6 +235,10 @@ def check_frontload(text):
                 or NUMBER_RE.match(w[i]) or (i and NAME_RE.match(w[i]))):
             payload = i
             break
+    if music:
+        m = first_phrase_word(text, music["concrete"] + music["tension"])
+        if m is not None and (payload is None or m < payload):
+            payload = m
     if payload is None:
         base = 30.0
         where = "no payload word anywhere in the line"
@@ -221,12 +271,12 @@ def check_address(text):
 CHECKS = ["LENGTH", "SPECIFICITY", "STAKES", "FRONTLOAD", "ADDRESS"]
 
 
-def run(text):
+def run(text, music=None):
     results = {
         "LENGTH": check_length(text),
-        "SPECIFICITY": check_specificity(text),
-        "STAKES": check_stakes(text),
-        "FRONTLOAD": check_frontload(text),
+        "SPECIFICITY": check_specificity(text, music),
+        "STAKES": check_stakes(text, music),
+        "FRONTLOAD": check_frontload(text, music),
         "ADDRESS": check_address(text),
     }
     flags = [msg for pattern, msg in DEALBREAKERS if pattern.search(text)]
@@ -281,7 +331,12 @@ def main():
     ap.add_argument("input", nargs="?", default="-", help="file with one hook per line, or -")
     ap.add_argument("--hook", help="score a single hook given on the command line")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--music", nargs="?", const=MUSIC_LEXICON, default=None,
+                    help="music mode; optional path to a lexicon (default ../ig-music/lexicon.json)")
     args = ap.parse_args()
+    music = load_music(args.music) if args.music else None
+    if args.music and music is None:
+        print(f"music lexicon not found at {args.music}, scoring without it", file=sys.stderr)
 
     if args.hook:
         lines = [args.hook]
@@ -294,7 +349,7 @@ def main():
 
     payload = []
     for line in lines:
-        results, overall, verdict, flags = run(line)
+        results, overall, verdict, flags = run(line, music)
         payload.append({
             "hook": line,
             "checks": {k: {"score": round(v[0], 1), "detail": v[1]} for k, v in results.items()},
@@ -309,7 +364,7 @@ def main():
         return
 
     if len(payload) == 1:
-        results, overall, verdict, flags = run(lines[0])
+        results, overall, verdict, flags = run(lines[0], music)
         render_one(lines[0], results, overall, verdict, flags)
     else:
         render_table(sorted(payload, key=lambda r: -r["score"]))

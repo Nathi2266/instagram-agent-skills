@@ -1,0 +1,19 @@
+{
+  "version": "1.0",
+  "total": 100,
+  "note": "The ig-profile rubric for a music artist, producer or DJ. Same idea as the default: the profile is a decision screen reached from one reel. For an artist the question it answers is 'is there more music like that here, and where do I hear the rest?'. Score honestly; most first passes land in the 30s and 40s.",
+  "items": [
+    {"id": "name_field", "points": 12, "full_marks": "Artist name plus the genre or scene in searched words, inside 30 characters: 'Black Element | Amapiano'. This field is matched by Instagram search.", "common_fail": "The artist name alone, or the name with emoji."},
+    {"id": "bio_first_line", "points": 12, "full_marks": "What the music is and who it is for, in the artist's own voice, with the genre named. A new listener knows what they will hear before they press play.", "common_fail": "Emoji and a label name with no genre, so a stranger cannot tell what kind of music this is."},
+    {"id": "bio_body", "points": 8, "full_marks": "One piece of proof or one current thing: the latest song by name, a gig, a feature, a playlist. Plain sentences.", "common_fail": "Nothing current, or a list of identities."},
+    {"id": "link", "points": 10, "full_marks": "One link that matches what the bio promises: the latest song or the artist page on Spotify, or a link page whose first button is that. Labelled so people know it is music.", "common_fail": "Two or more unlabelled links, or a link to something other than the music."},
+    {"id": "pinned_three", "points": 10, "full_marks": "Three pinned reels, three jobs: the best song moment (the music), the best skit or talk-to-camera (the person), the studio proof (it is theirs).", "common_fail": "Nothing pinned, or three of the same kind."},
+    {"id": "highlights", "points": 8, "full_marks": "Four to six highlights named for what a new fan wants: the songs by name, Studio, Gigs, Collabs.", "common_fail": "Untitled, dated or random highlights, or none."},
+    {"id": "grid_covers", "points": 8, "full_marks": "The first nine reel covers are chosen, not default frames, and at least half carry the song name or a four-word line.", "common_fail": "Frames mid-blink, no text, nothing that says which song."},
+    {"id": "grid_mix", "points": 8, "full_marks": "The first nine show the mix: songs, skits and studio. A stranger sees music, a person and proof in one glance.", "common_fail": "Nine of the same format, or nine reposts."},
+    {"id": "audio_labels", "points": 8, "full_marks": "Every reel with the artist's song uses the official track audio, so the 'Black Element · Song' label shows and people can tap it and use it.", "common_fail": "'Original audio' on reels where the song plays, so nobody can find or use the track."},
+    {"id": "collab_posts", "points": 6, "full_marks": "Collab posts with other artists and dancers show on the grid, and the artist accepts collab invitations promptly.", "common_fail": "Collab invitations left pending, so the post never lands on the artist's grid."},
+    {"id": "photo", "points": 5, "full_marks": "A clear face, close, recognisable at the size of a comment avatar.", "common_fail": "Far away, dark, or a logo."},
+    {"id": "consistency", "points": 5, "full_marks": "The handle, name and photo match the Spotify artist page, so a fan who finds one finds the other.", "common_fail": "Different names or photos across platforms."}
+  ]
+}

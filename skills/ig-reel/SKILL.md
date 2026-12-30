@@ -94,6 +94,17 @@ line and proceed to Step 1 from defaults. Do not pretend to have researched.
 
 ---
 
+## Music accounts
+
+If `voice.md` says `Account type: music`, read `../ig-music/SKILL.md` first.
+In short:
+- Take hooks from `../ig-music/music-hooks.json` (#27 to #35) before the core 26.
+- Write a `first_frame` line for each hook.
+- Score with `hookscore.py --music`.
+- Put the artist's own song under the reel, cued to its best two seconds.
+- Talk-to-camera comedy gets a text card at frame 1 and ends on the song with its title on screen.
+- If you edit the video, the UMB logo goes in the footer, bottom middle, on every frame: run `../ig-music/brand/add_logo.py` as the last step (see "The UMB logo on every video" in `../ig-music/SKILL.md`).
+
 ## Before you write
 
 1. Read `~/.claude/instagram/voice.md` if it exists. That is the user's voice

@@ -1,0 +1,133 @@
+{
+  "version": "1.0",
+  "note": "Music formulas, numbered on from the 26 in ig-reel/hooks.json so '#27' means the same thing everywhere in the pack. Same fields as the core formulas, plus `evidence`: where the formula was seen working and how far it beat its own account. Built from an Amapiano sample read on 16 Dec 2026 (13 outlier reels across 10 accounts, 1K to 4M followers). Not one of those hooks matched the core 26, which is why this file exists. A music hook is mostly not a sentence: it is a face, a sound and one line of on-screen text firing together. So every formula here says what the first frame shows (`first_frame`) as well as what is said and what is written. Walk them in `classify_order`, most specific first, case-insensitive, before the core formulas.",
+  "rules": [
+    "The sound is part of the hook. The first two seconds need the best two seconds of the song, the drop or the log drum, not the intro.",
+    "Your own track goes under your own reels. A trending sound you do not own trains people to like someone else's song.",
+    "On-screen text does the talking when the music is loud. Six words or fewer, top third of the frame, up at frame one.",
+    "Face plus screen beats face alone. Showing the DAW, the keys or the speaker proves the music is yours.",
+    "English carries the hook so the algorithm and new people get it; isiZulu or slang carries the punchline so home gets it. Never translate the joke.",
+    "One song per reel, and say its name somewhere a listener can find it: the audio label, line two of the caption, or on screen at the end."
+  ],
+  "hooks": [
+    {
+      "id": 27,
+      "name": "Split-Screen Soundcheck",
+      "template": "{Song or 'new one'} soundcheck. Top half: your face hearing it. Bottom half: the project in FL Studio.",
+      "example": "Wololo soundcheck. Ngiyabona ukuthi niyayithanda.",
+      "on_screen": "NEW ONE SOUNDCHECK",
+      "first_frame": "Split screen: you reacting on top, the DAW playlist moving on the bottom. The playhead is already running at frame one.",
+      "best_for": "Unreleased songs and rollouts. It proves you made it, shows the song working on you, and gives a reason to come back on release day.",
+      "trap": "A still face over a still screen. The reaction has to be real and the playhead has to move.",
+      "evidence": "@otrr_motion 18.6x (112K, 1,588 shares), 12.6x and 7.1x on the same 'New Age Soundcheck' format; @nevrr49 9.3x (28.6K) on a face-plus-DAW split.",
+      "match": "\\bsound\\s?check\\b|\\bbehind the beat\\b|\\bcook(?:ing|ed)?\\s?up\\b|\\bunreleased\\b|\\bsnippet\\b"
+    },
+    {
+      "id": 28,
+      "name": "POV Skit",
+      "template": "POV: {a situation every Amapiano fan or upcoming artist knows, with the stakes in it}",
+      "example": "POV: you told the whole family your song drops Friday and it's still not mixed",
+      "on_screen": "POV: {the situation, in full}",
+      "first_frame": "You already in character, mid-reaction. The POV line sits at the top as text; it is the hook, so it can be longer than six words.",
+      "best_for": "Reach beyond your followers. The comedy travels on shares, and your song can play underneath.",
+      "trap": "A POV nobody outside your friends would recognise. The situation has to be common; only the reaction is yours.",
+      "evidence": "@djroomzaa 14.9x (327K, 1,292 shares): 'POV: my roommate aka dj roomza practicing for his gig this coming Friday...'. Repeated across Amapiano comedy pages (@chiponks_animations, @lethabo_sniper).",
+      "match": "^\\s*pov\\b|\\bpov\\s*:"
+    },
+    {
+      "id": 29,
+      "name": "Scene Be Like",
+      "template": "{Type of person in the scene} be like / When {group A} meet {group B}",
+      "example": "Amapiano producers when the log drum finally hits right be like",
+      "on_screen": "PRODUCERS BE LIKE",
+      "first_frame": "The character, already doing the thing. No set-up shot.",
+      "best_for": "Shares inside the scene. Everyone tags the friend who is exactly that.",
+      "trap": "Punching at a real named artist in a way their fans read as disrespect. Tease the type, not the person.",
+      "evidence": "@dikuku_bester x @lethabo_sniper 3.2x (158K): 'When Pitori gents meet Midrand gents'. @lethabo_sniper 'Dj Maphorisa be like' and 'That one producer who wants to be in every song' both in the top results for Amapiano skits.",
+      "match": "\\bbe like\\b|^\\s*when\\b.{0,60}\\bmeet\\b|^\\s*that one\\b"
+    },
+    {
+      "id": 30,
+      "name": "Producer Trick",
+      "template": "This is how you make {one element} sound {result} in {DAW}. / {Preset or sound} from {a song people know}.",
+      "example": "How I make the log drum on Wololo hit like that, FL Studio",
+      "on_screen": "THE WOLOLO LOG DRUM",
+      "first_frame": "Face small at the top, the piano roll or mixer big underneath, the sound already playing.",
+      "best_for": "Producers and bedroom artists. Saves and follows from other producers, who are also the people most likely to collab.",
+      "trap": "A full tutorial. One trick, under 30 seconds, and the before-and-after has to be heard.",
+      "evidence": "@hillzbeat 24.4x (132K) 'make your melody sound wider on FL Studio' and 11.4x (61.7K) 'log drum preset from a popular song'. The same format with no specific element ('How I make my beats on FL Studio') did 0.3x for a small account.",
+      "match": "\\b(?:fl\\s?studio|ableton|log\\s?drum|piano roll|preset|midi|808|bassline|plugin|vst|mixing|mastering)\\b"
+    },
+    {
+      "id": 31,
+      "name": "Comment For The Freebie",
+      "template": "Comment {ONE WORD} and I'll send you {the free thing}.",
+      "example": "Comment WOLOLO and I'll send you the log drum preset",
+      "on_screen": "COMMENT WOLOLO",
+      "first_frame": "The thing they get, working: the sound playing, the file open.",
+      "best_for": "Comments and DMs on producer content. For an artist, the free thing can be stems, an acapella or an early snippet.",
+      "trap": "Not sending it. Every comment is a person who raised a hand; answer each one.",
+      "evidence": "@hillzbeat ran 'Comment preset' on its 11.4x reel (223 comments against a few dozen on a normal post).",
+      "match": "\\bcomment\\s+[\"“']?[A-Za-z]+[\"”']?\\b"
+    },
+    {
+      "id": 32,
+      "name": "Drop Date",
+      "template": "{Song} drops {day or date}. {One line of why it is different.} Pre-save in bio.",
+      "example": "New one drops Friday. Pre-save in bio.",
+      "on_screen": "OUT FRIDAY",
+      "first_frame": "The best eight bars playing over the soundcheck or the skit. The date is on screen from frame one.",
+      "best_for": "The two weeks before a release. Repeat the same song on different visuals with the date counting down.",
+      "trap": "A date with no music under it. People pre-save a sound they have already heard.",
+      "evidence": "@otrr_motion posted the same song four times with the drop date in the caption: 18.6x, 12.6x, 7.1x, 3.1x.",
+      "match": "\\bpre-?save\\b|\\bdrop(?:s|ping)?\\s+(?:on\\s+)?(?:this\\s+)?(?:mon|tues|wednes|thurs|fri|satur|sun)day\\b|\\bdrop(?:s|ping)?\\s+\\d|\\bout (?:on |this )?(?:friday|now|\\d)"
+    },
+    {
+      "id": 33,
+      "name": "The Grind Counter",
+      "template": "Day {N} posting my music until {the goal}.",
+      "example": "Day 12 of posting my music until Mzansi knows Black Element",
+      "on_screen": "DAY 12",
+      "first_frame": "The song playing and you doing something new each day: a new spot, a new reaction, a new skit.",
+      "best_for": "Building a streak people follow to see the ending. Works best for small accounts because the underdog is the story.",
+      "trap": "The same video every day. The counter goes up; the reel has to change.",
+      "evidence": "@kaygee_rsa012 grew to 31K on 'Day N posting my work till I get recognition' (Day 102 and Day 134 both in the top Amapiano producer results). Its latest 'Day' reel ran 2.2x its median.",
+      "match": "^\\s*day\\s+\\d+\\b"
+    },
+    {
+      "id": 34,
+      "name": "Talk-To-Camera Confession",
+      "template": "{A funny, true admission about being an upcoming artist}, said straight into the lens.",
+      "example": "My mom still introduces me as 'the one who sits in his room with headphones'.",
+      "on_screen": "{the confession, six words}",
+      "first_frame": "Close on your face in the chair, already mid-sentence. You move or lean in at frame one.",
+      "best_for": "Making people like the person before they hear the song. Then the song plays out the last few seconds.",
+      "trap": "No text on screen and no song. Most people watch muted first: without a text card they never hear the joke, and without the song the follow never turns into a stream.",
+      "evidence": "Black Element's own format. Not yet proven: the 11 Dec studio-chair reel had no text and no song and ran 0.2x the account median after four days. Test it with #28's text card and a song under the last five seconds before judging it.",
+      "match": "^\\s*my\\s+(?:mom|mother|gogo|granny|dad|father|girlfriend|landlord|neighbou?r|family|cousin)\\b|^\\s*nobody in my (?:family|house|hood)\\b"
+    },
+    {
+      "id": 35,
+      "name": "The One-Line Flex",
+      "template": "{Short brag about the song or the freestyle} over the best part of the track.",
+      "example": "Freestyle is flawless",
+      "on_screen": "FREESTYLE IS FLAWLESS",
+      "first_frame": "Mid-performance: you or the crew vibing to the song, already moving.",
+      "best_for": "Song moments. The text is attitude; the song does the work.",
+      "trap": "Using it on a weak eight bars. The flex only lands if the music backs it up in the first two seconds.",
+      "evidence": "@maffy.cookups 5.8x 'This one mad'; Black Element 2.5x 'Freestyle is flawless' (a four-way collab post).",
+      "match": "^\\s*(?:this (?:one|song|beat|tune)|freestyle|the beat|this joint)\\b.{0,30}$"
+    }
+  ],
+  "classify_order": [
+    31,
+    28,
+    32,
+    27,
+    29,
+    33,
+    34,
+    30,
+    35
+  ]
+}
