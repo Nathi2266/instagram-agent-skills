@@ -67,6 +67,22 @@ Hashtags    up to five, on their own line at the bottom, or none.
 Limit is 2,200 characters and almost nothing needs 2,200. A caption that earns
 the tap and then delivers 600 characters beats one that delivers 1,800.
 
+## Hashtag research from the niche swipe file
+
+If `~/.claude/instagram/swipe.md` exists, read it before choosing hashtags.
+The swipe file contains the accounts and hooks that are over-performing in this
+niche right now. Extract the topic words those accounts use in their captions —
+those are the hashtags worth using, because they are specific to the niche
+rather than generic to the platform.
+
+If the user has just run `/ig-reel`, the niche brief produced there already
+names the hot topic. Build at least two of the five hashtags directly from that
+topic phrase, written as a phrase a human would search (not #genericterm but
+#clientproposaltemplate or #freelancepricingguide).
+
+Do not guess at hashtags. If there is no swipe file and no niche brief, ask the
+user for two to three terms they want to be found for, then build from those.
+
 ## Hashtags, honestly
 
 Hashtags are not a reach lever any more, and the platform has now said so with
@@ -113,12 +129,15 @@ python3 "${CLAUDE_SKILL_DIR}/caption.py" draft.txt --keywords "client proposals,
 ## The loop
 
 1. Decide Job A or Job B and say which.
-2. Draft it.
-3. Run `/ig-human` on it. Captions are short, so slop is louder here than
+2. If called from `/ig-reel`, the niche brief and viral check have already run.
+   Use the topic and niche signals from that session to inform the hashtags.
+   The posting window from viralcheck.py applies — do not contradict it.
+3. Draft it.
+4. Run `/ig-human` on it. Captions are short, so slop is louder here than
    anywhere else in the pack.
-4. Run `caption.py` with the user's search terms. Fix every FAIL. Decide on
+5. Run `caption.py` with the user's search terms. Fix every FAIL. Decide on
    every WARN out loud rather than silently.
-5. Print the copy-ready block, then the receipt:
+6. Print the copy-ready block, then the receipt:
 
 ```
 CAPTION READY

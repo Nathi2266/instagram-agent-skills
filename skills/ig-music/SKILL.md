@@ -124,6 +124,10 @@ many reels use the sound; that number is worth more than its views.
 
 **`/ig-profile`**: score against `rubric-artist.json`, not the default rubric. The pinned three become the best song moment, the best skit and the studio proof. Highlights are songs and moments, not services.
 
+**`/ig-edit`**: the song goes on in Instagram's music picker, so the edit is
+exported silent and cut on the song's beat. The UMB logo goes in the footer as
+the last step (see "The UMB logo on every video" below).
+
 **`/ig-human`** works as is.
 - The slop lexicon is English, so isiZulu and slang pass through untouched. Do not "correct" them.
 - `detect.py` will read a mixed-language line as unusual vocabulary. Trust the artist's own phrasing over the VOICE score.

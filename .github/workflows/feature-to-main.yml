@@ -1,0 +1,72 @@
+<<<<<<< HEAD
+name: Feature Branch CI/CD
+=======
+
+name: Feature Branch Automation
+>>>>>>> b45a7905ddfa9d5abf2bf0437c3a365f164a7954
+
+on:
+  push:
+    branches:
+      - "**"
+      - "!main"
+<<<<<<< HEAD
+  workflow_dispatch:
+    inputs:
+      source_branch:
+        description: Existing feature branch to validate
+        required: true
+        type: string
+      base_branch:
+        description: Target branch
+        required: true
+        default: main
+        type: string
+=======
+
+  workflow_dispatch:
+    inputs:
+      source_branch:
+        description: "Existing feature branch to process"
+        required: true
+        type: string
+>>>>>>> b45a7905ddfa9d5abf2bf0437c3a365f164a7954
+
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+
+jobs:
+  feature-to-main:
+<<<<<<< HEAD
+    name: Feature to Main Validation
+    uses: Nathi2266/instagram-agent-skills/.github/workflows/reusable-feature-to-main.yml@v1
+=======
+    uses: Nathi2266/instagram-agent-skills/.github/workflows/reusable-feature-to-main.yml@v1
+
+>>>>>>> b45a7905ddfa9d5abf2bf0437c3a365f164a7954
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+<<<<<<< HEAD
+    with:
+      source_branch: ${{ github.event_name == 'workflow_dispatch' && inputs.source_branch || github.ref_name }}
+      base_branch: ${{ github.event_name == 'workflow_dispatch' && inputs.base_branch || 'main' }}
+      # Compile-checks every Python skill file against the merged result.
+      # Catches syntax errors before GitHub allows the PR to merge.
+      test_command: "python3 -m compileall -q skills"
+      enable_auto_merge: true
+=======
+
+    with:
+      source_branch: ${{ inputs.source_branch || '' }}
+      base_branch: main
+
+      # Configure this for the destination repository.
+      # Leave empty to use Git whitespace validation only.
+      test_command: ""
+
+      enable_auto_merge: true
+>>>>>>> b45a7905ddfa9d5abf2bf0437c3a365f164a7954
