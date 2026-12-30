@@ -65,6 +65,27 @@ number looks.
 Collect accounts **within about 10x of the user's own size** where you can. A
 formula that works at 2M followers often works because it is at 2M followers.
 
+## Quick Mode (called inline from /ig-reel)
+
+When `/ig-reel` calls this skill to do pre-write trend research, run Quick Mode
+rather than the full monthly audit. The goal is not a full swipe file — it is
+a niche brief the script can be built on in the next ten minutes.
+
+**Quick Mode rules:**
+- 4 to 6 accounts only. Direct competitors and one adjacent niche.
+- Last 15 reels per account, scan for view-count outliers only.
+- Capture the hook, length, and CTA of the top 3 outlier reels per account.
+- Do not run `swipe.py` — write a one-paragraph niche brief instead (see format
+  in `ig-reel/SKILL.md`).
+- Total time: 10 minutes maximum. If the browser session is not available, say
+  so in one line and let ig-reel proceed from defaults.
+- Do not write full scripts in Quick Mode. That is ig-reel's job.
+
+Quick Mode output goes directly into the ig-reel session. It is not saved to
+swipe.md. The full monthly audit (below) is what writes swipe.md.
+
+---
+
 ## Step 0: know the niche and the voice
 
 Read `~/.claude/instagram/voice.md` if it exists: it says who the user is, who
