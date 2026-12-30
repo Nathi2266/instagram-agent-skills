@@ -211,8 +211,14 @@ make the user ask for the caption separately — it comes with the script.
 Five hashtags, specific to the niche and the topic of this reel, never generic.
 (`#viral`, `#fyp`, `#explorepage` are dead weight — do not use them.)
 
-**9. Print the full block.** Everything the user needs to film and post, in one
-place.
+**9. Trigger the edit plan.** After the script is locked, run `/ig-edit` to
+produce the cut-by-cut edit plan, archetype selection, and filming notes. If
+the user is working in a single session, produce the edit plan inline — do not
+make them invoke it separately. The edit plan goes below the REEL READY block.
+The script and the edit are one deliverable.
+
+**10. Print the full block.** Everything the user needs to film and post, in
+one place.
 
 ---
 
@@ -384,4 +390,5 @@ REEL READY
   post window:  Tuesday or Wednesday, 7:00pm–9:00pm (audience local time)
   caption:      ready above
   hashtags:     5 (niche-specific)
+  edit plan:    run /ig-edit or see below for full cut-by-cut brief
 ```

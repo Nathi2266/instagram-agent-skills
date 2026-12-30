@@ -1,0 +1,359 @@
+{
+  "version": "1.0",
+  "note": "Creative editing techniques and archetypes for Instagram Reels. Each technique is a specific, executable instruction — not a vague style label. Archetypes are full edit patterns built from multiple techniques. Use classify_order to try archetypes most-specific-first when matching a content type. For each edit plan, pick one archetype and layer 3-5 techniques on top of it.",
+
+  "archetypes": [
+    {
+      "id": 1,
+      "name": "Speed Tutorial",
+      "best_for": "How-to content, processes, tools, templates, step-by-step guides.",
+      "structure": "HOOK (mid-action, already doing step 1) → rapid JUMP cuts showing each step → TEXT card labels each step → BROLL screen recording for every tool or output → CTA keyword comment → LOOP back to step 1",
+      "pacing": "One cut every 1.5–2.5s. The viewer should feel like they are almost too slow.",
+      "drives": ["saves", "shares"],
+      "signature_techniques": ["mid_action_start", "jump_cut_series", "broll_drop_in", "big_number_card", "sfx_every_cut"],
+      "trap": "Showing the step before naming it. Put the TEXT card up at the same frame the step starts, not after you show it.",
+      "example": "A freelancer showing a 3-step proposal template — start mid-typing, rapid cuts to each section, label appears as you type it, finish on the sent email."
+    },
+    {
+      "id": 2,
+      "name": "Screen Evidence",
+      "best_for": "Results, analytics, dashboards, before/after metrics, proof of anything.",
+      "structure": "HOOK (face cam + number stat on screen) → BROLL full-screen screen recording fills the frame → face cam shrinks to corner → TEXT annotations appear on the screen recording → face cam expands back for CTA → LOOP",
+      "pacing": "One cut every 2–4s. The screen recording is the content; face cam is the guide.",
+      "drives": ["saves", "follows"],
+      "signature_techniques": ["screen_first_hook", "overlay_stack", "big_number_card", "underline_punch", "silence_punch"],
+      "trap": "Recording a screen for 10 seconds with no annotation. If the viewer cannot see what you are pointing at, the evidence is invisible.",
+      "example": "A creator showing 400,000 views on a reel — open on the analytics dashboard full-screen with a circle drawn around the view count, then face cam to explain one decision."
+    },
+    {
+      "id": 3,
+      "name": "Before / After Transformation",
+      "best_for": "Any improvement, upgrade, or contrast. Profile audits, writing edits, design before/after, body transformations.",
+      "structure": "HOOK (show the BEFORE in the first 2s, label it) → cut to AFTER, same framing → one spoken line naming the single lever that changed → BODY showing the lever in detail → LOOP back to the before state",
+      "pacing": "Slower at the BEFORE/AFTER cuts (hold 1–2s longer) to let the viewer absorb the contrast. Faster in the body.",
+      "drives": ["shares", "comments"],
+      "signature_techniques": ["zero_second_text_bomb", "split_screen", "zoom_cut", "freeze_frame_callout", "music_swell_payoff"],
+      "trap": "More than one lever. If the before-and-after changed ten things, pick the one that explains 80 percent of the difference. Everything else is noise.",
+      "example": "A copywriter showing a caption before and after one edit — split screen, before on the left, after on the right, the changed word underlined."
+    },
+    {
+      "id": 4,
+      "name": "Hot Take",
+      "best_for": "Contrarian opinions, 'stop doing X', unpopular truths, industry myths.",
+      "structure": "HOOK (face cam, direct eye contact, blunt opening statement) → TEXT card with the claim in full caps → body of 2–3 fast reasons, each cut → reaction face between reasons → CTA asking for the debate → LOOP on the hook claim",
+      "pacing": "Hook slower (let the claim land), body fast, reaction face medium. Silence before the hook is mandatory.",
+      "drives": ["comments", "shares"],
+      "signature_techniques": ["reaction_face_open", "silence_punch", "zero_second_text_bomb", "reaction_sandwich", "big_number_card"],
+      "trap": "Softening the take at the end. If the last line walks it back, the whole thing is pointless. The take has to hold.",
+      "example": "A marketing consultant opening with 'Posting three times a day is killing your account' — text card at 0:00, face cam, three fast reasons, comment ask."
+    },
+    {
+      "id": 5,
+      "name": "Listicle",
+      "best_for": "Tips, mistakes, resources, tools, rules — anything that fits a numbered list.",
+      "structure": "HOOK (numbered hook: '5 things that...') → progress counter visible throughout → TEXT card for each item, numbered → BROLL or face cam per item → LOOP on item #1 or the final item",
+      "pacing": "One cut per item minimum. Each item should feel complete in 3–5s.",
+      "drives": ["saves", "shares"],
+      "signature_techniques": ["zero_second_text_bomb", "progress_counter", "broll_drop_in", "burned_captions", "sfx_every_cut"],
+      "trap": "Lists above 7 items. Nobody believes you have 9 tips and they will not stay to watch them. Cap at 5.",
+      "example": "A designer showing '5 Canva shortcuts' — numbered counter top-left, each shortcut shown on screen the moment it is named."
+    },
+    {
+      "id": 6,
+      "name": "Story Arc",
+      "best_for": "Personal stories, failures, turning points, 'how I went from X to Y' narratives.",
+      "structure": "HOOK (mid-sentence start: '...and that is when it all went wrong') → setup in 3–4 beats → turning point → resolution → one sentence moral → LOOP on the hook moment",
+      "pacing": "Slower than tutorials. Hold face cam shots 2–4s for emotional beats. Jump cuts only at tension points.",
+      "drives": ["follows", "comments"],
+      "signature_techniques": ["mid_action_start", "freeze_frame_callout", "music_swell_payoff", "silence_punch", "reaction_face_open"],
+      "trap": "Starting at the beginning. The story starts mid-scene or it starts late. The setup goes in the body, not the hook.",
+      "example": "A founder opening on '...and that is when the client asked for the money back' — face cam, one sentence to set the scene, three beats of story, resolution, the lesson."
+    },
+    {
+      "id": 7,
+      "name": "POV Tutorial",
+      "best_for": "Show-don't-tell tutorials where the viewer is in your shoes. Cooking, design, writing, coding, filming.",
+      "structure": "HOOK (first-person shot of hands/screen already moving) → all shots are first-person POV → TEXT labels what you are doing → no face cam → audio is hands/keyboard/ambient + voice-over → CTA → LOOP on first action",
+      "pacing": "Match the natural speed of the task. Speed ramp through repetitive parts.",
+      "drives": ["saves", "shares"],
+      "signature_techniques": ["mid_action_start", "speed_ramp", "burned_captions", "broll_drop_in", "audio_visual_sync"],
+      "trap": "Switching to face cam in the middle. Once you go first-person, stay first-person. The intimacy is the point.",
+      "example": "A copywriter recording their hands editing a caption — no face, ambient keyboard sounds, text labels each edit, the before and after caption visible."
+    },
+    {
+      "id": 8,
+      "name": "Mini Documentary",
+      "best_for": "Deep dives, behind-the-scenes, 'what I learned from X', investigation formats.",
+      "structure": "HOOK (a question or surprising fact, text card) → evidence reel (B-roll + screen recordings) → face cam for commentary → data or quote card → face cam for conclusion → LOOP on the opening question",
+      "pacing": "Slower overall (3–5s per shot) with pace bursts at the evidence sections.",
+      "drives": ["follows", "saves"],
+      "signature_techniques": ["screen_first_hook", "overlay_stack", "big_number_card", "music_swell_payoff", "progress_counter"],
+      "trap": "Pacing it like a documentary and forgetting it is a Reel. Even the slowest Reel needs a cut or new element every 4 seconds.",
+      "example": "A creator auditing a competitor's account — open on the profile view count, cut to screen recording of each reel, face cam for the patterns, number card for the finding."
+    }
+  ],
+
+  "techniques": {
+
+    "hook_frames": [
+      {
+        "id": "h1",
+        "name": "Zero-Second Text Bomb",
+        "what": "A bold text card is visible at exactly frame 0:00 — before the person speaks a word.",
+        "when": "Every single reel, without exception. It is not optional.",
+        "how": "Place the text card on a layer that starts at 0:00 and ends at 0:02. Font large enough to read in a thumbnail. 6 words or fewer. All caps for urgency, sentence case for calm authority.",
+        "drives": ["watch_rate"],
+        "mistake": "Letting the text fade in after half a second of empty frame. The thumb decision happens in the first 300ms. If there is nothing to read at 0:00, that opportunity is gone.",
+        "example": "'5 HOURS → 20 MIN' on screen before the person says a word."
+      },
+      {
+        "id": "h2",
+        "name": "Mid-Action Start",
+        "what": "The video is already doing the thing at frame 0:00. No setup, no intro, no opening shot.",
+        "when": "Any tutorial, demo, or screen recording reel. The viewer arrived because of the hook claim — give them the thing immediately.",
+        "how": "Open in the middle of step 2 or 3 of the process. The first line of audio is a mid-sentence thought ('...and this is the part where most people stop'). Go back for the setup in beat 3.",
+        "drives": ["watch_rate", "saves"],
+        "mistake": "Starting mid-action and never going back to the setup. The viewer needs context by second 8 or the mid-action feels like an editing mistake.",
+        "example": "A freelancer already typing the proposal template at 0:00, voice-over starting mid-sentence."
+      },
+      {
+        "id": "h3",
+        "name": "Kinetic Zoom Open",
+        "what": "The first shot starts zoomed tight on a detail and pulls out or slams in to reveal the full scene.",
+        "when": "Any reel where the product, result, or object is the hook. Physical products, before/after comparisons, screen reveals.",
+        "how": "Film the detail tight. In the editor, start zoomed to 150%, animate to 100% over 0.8s. Or shoot wide and add a digital zoom from 100% to 140%. The motion creates energy without an edit.",
+        "drives": ["watch_rate"],
+        "mistake": "Zooming on a boring element. Zoom to the number, the result, the unexpected thing. If you zoom to a logo, the motion is wasted.",
+        "example": "Starting on a close-up of an analytics number and pulling out to reveal the full dashboard."
+      },
+      {
+        "id": "h4",
+        "name": "Screen-First Hook",
+        "what": "Cut directly to a screen recording at 0:00. No face cam introduction, the evidence is the first thing they see.",
+        "when": "Results reels, analytics reveals, tool demos, proof-of-concept reels. Any time the data is more compelling than the face.",
+        "how": "Start the edit on the screen recording clip. Add a text annotation pointing to the key number within 1 second. Face cam enters at 0:04–0:06 to explain what they just saw.",
+        "drives": ["watch_rate", "saves"],
+        "mistake": "Showing a full dashboard with no annotation. The viewer does not know what to look at. Circle, underline, or arrow the number before you speak.",
+        "example": "Instagram insights full-screen at 0:00 with a red circle drawn around 400,000 views."
+      },
+      {
+        "id": "h5",
+        "name": "Reaction Face Open",
+        "what": "Open on your genuine reaction to something (surprise, disbelief, excitement) before showing what caused it.",
+        "when": "Story arc reels, Hot Takes, 'nobody tells you' reveals. Creates curiosity gap — they stay to find out what you are reacting to.",
+        "how": "Film your honest reaction to the thing (a result, a mistake, a comment, a stat). Edit: reaction face at 0:00 (0.5–1s), then cut to the cause. The spoken hook lands while the cause is on screen.",
+        "drives": ["watch_rate", "comments"],
+        "mistake": "Performing a reaction rather than capturing one. Fake surprise reads in a tenth of a second.",
+        "example": "Open on a creator's face looking at their phone, eyes wide. Cut to the DM that caused it. Voice: 'Someone just asked me if I could do this for free.'"
+      }
+    ],
+
+    "pacing_cuts": [
+      {
+        "id": "p1",
+        "name": "Jump Cut Series",
+        "what": "Three or more rapid cuts (each 0.3–0.8s) in sequence to compress time or show intensity.",
+        "when": "Showing repetition, showing before/after in one shot, emphasising a list of fast items.",
+        "how": "Film the same action from slightly different angles or crops. Cut every 0.5s. Add a whoosh or snap SFX on each cut to give it rhythm. Three cuts = 1.5 seconds of content.",
+        "drives": ["watch_rate"],
+        "mistake": "Cutting too uniformly. If every cut is exactly 0.5s it starts to feel mechanical. Vary: 0.4s, 0.6s, 0.4s.",
+        "example": "Three quick cuts showing three different Instagram post formats — grid, reel, story — each 0.5s, each with a snap sound."
+      },
+      {
+        "id": "p2",
+        "name": "Zoom Cut",
+        "what": "Cut between two shots of the same subject at different focal distances without changing the subject.",
+        "when": "Any moment you want to emphasise a reaction, a word, or a number. Works on face cam reels to add energy.",
+        "how": "Film one clip at normal focal length. Film a second clip zoomed to 1.5x or 2x. Cut between them on a word. The cut creates the effect of a camera slamming in without moving.",
+        "drives": ["watch_rate"],
+        "mistake": "Using it every 5 seconds. The zoom cut is an emphasis tool — overuse makes the whole reel feel anxious.",
+        "example": "Speaking normally, then cutting to a tighter crop exactly when you say the key number."
+      },
+      {
+        "id": "p3",
+        "name": "Match Cut on Action",
+        "what": "Cut from one clip to another where the motion or shape at the cut point is identical.",
+        "when": "Before/after transitions, changing location while keeping continuity, transforming one object into another.",
+        "how": "End clip A with an upward arm swing. Begin clip B at the same upward arm position. The motion bridges the cut invisibly. Works best with circular motions (phone rotation, notebook close).",
+        "drives": ["watch_rate", "shares"],
+        "mistake": "Trying to match cut on a static frame. The motion at the cut point has to be moving — otherwise it is just a cut.",
+        "example": "Closing a notebook in clip A; a laptop closing in the same motion in clip B."
+      },
+      {
+        "id": "p4",
+        "name": "B-Roll Drop-In",
+        "what": "Cut from face cam to a screen recording or close-up shot exactly on the word that describes it.",
+        "when": "Any time you name a tool, a result, a process, or an object. If you can show it, show it on the word.",
+        "how": "Layer the B-roll clip on top of the face cam track, starting exactly on the syllable where you say the thing. Hold for 1.5–3s, then cut back. The face cam audio continues underneath.",
+        "drives": ["saves", "watch_rate"],
+        "mistake": "Cutting to B-roll 1–2 seconds after saying the word. The sync is the whole point. If the B-roll is late, it reads as an afterthought.",
+        "example": "Saying 'this is the template' and cutting to the template on the word 'template', not 'this is'."
+      },
+      {
+        "id": "p5",
+        "name": "Speed Ramp",
+        "what": "Normal playback speed for the hook and CTA. 2x or 3x in the body for repetitive or instructional sections.",
+        "when": "POV tutorials where a step takes 10 seconds in real time but 3 seconds is enough. Timelapse-style evidence.",
+        "how": "In the editor: apply 200% speed to the middle section. Keep the audio at 100% using pitch correction, or mute it and use voice-over. The viewer gets the evidence without the wait.",
+        "drives": ["saves", "watch_rate"],
+        "mistake": "Speed-ramping the hook. The first 5 seconds must be real-time. Ramping the hook makes the voice unlistenable.",
+        "example": "A creator typing an email at 1x speed for the hook and CTA, 3x speed for the actual drafting section in the middle."
+      },
+      {
+        "id": "p6",
+        "name": "Freeze Frame Callout",
+        "what": "Pause the video for 0.3–0.7s on a key frame and add an annotation (circle, arrow, text) during the freeze.",
+        "when": "On any frame where there is something the viewer might miss: a number on a screen, a specific word in a document, the moment a result appears.",
+        "how": "Duplicate the frame as a still image, overlay it for 0.5s. Add an animated annotation (a hand-drawn circle that appears in 0.2s works well). Resume the video clip.",
+        "drives": ["saves"],
+        "mistake": "Freezing on a talking head. Freeze on the evidence, not the face. Freeze on the screen, the page, the result.",
+        "example": "Freezing on an analytics screenshot and drawing a circle around the follower gain in 0.5s."
+      }
+    ],
+
+    "text_graphics": [
+      {
+        "id": "t1",
+        "name": "Big Number Card",
+        "what": "A full-frame or near-full-frame card showing a single stat or number, held for 0.4–0.7s.",
+        "when": "For every significant number in the reel. If the hook is a number, it gets a card.",
+        "how": "Black background, white text (or brand colours). Single number and one context word. '400K' and nothing else, or '$18,000' and 'one mistake'. Hold the card just long enough to read it twice.",
+        "drives": ["shares", "saves"],
+        "mistake": "Putting two numbers on the same card. One card, one number. The viewer's eye has to land somewhere — give it one target.",
+        "example": "A full black card: '$18,000' in white, 60-point font, held for 0.5s."
+      },
+      {
+        "id": "t2",
+        "name": "Progressive Word Reveal",
+        "what": "Text appears word by word or phrase by phrase, synced to the spoken audio.",
+        "when": "Any text card in the body of the reel where you want the viewer to read along, not read ahead.",
+        "how": "In CapCut: use the 'typewriter' or 'word by word' animation. Set the speed so the word appears exactly as it is spoken. Test by playing audio and watching the text — if any word is 0.3s early or late, re-sync it.",
+        "drives": ["watch_rate"],
+        "mistake": "Revealing the whole line before the speaker says it. The viewer reads ahead and the spoken word becomes redundant. They tune out the audio.",
+        "example": "Caption track where each word highlights as the creator speaks it."
+      },
+      {
+        "id": "t3",
+        "name": "Underline Punch",
+        "what": "An animated underline, circle, or box appears around one key word on screen.",
+        "when": "On the most important word in a text card or caption. Usually a number, a tool name, or the core claim.",
+        "how": "Draw the underline as a 0.2s animation (a line that draws itself left to right). Time it to land on the word exactly when spoken. Use brand colour for the underline.",
+        "drives": ["saves"],
+        "mistake": "Underlining three words on the same card. One underline. The punch only works because it is singular.",
+        "example": "A caption card with '$2,000' underlined in yellow on the word as the creator says it."
+      },
+      {
+        "id": "t4",
+        "name": "Burned Captions",
+        "what": "Full spoken captions permanently embedded in the video, styled to highlight one word per phrase.",
+        "when": "Every reel, without exception. 85% of Instagram users watch without sound first. If the captions are not in the video, the first view is a silent, word-free experience.",
+        "how": "Use auto-caption in CapCut, Premiere, or SubMagic. After generation: bold the key noun or number in each line. Remove filler words (um, uh, like) unless they are part of the voice. Place captions in the lower third, inside the safe zone.",
+        "drives": ["watch_rate"],
+        "mistake": "Trusting auto-captions without reviewing them. Auto-captions mangle names, numbers, and industry terms. Read every line before exporting.",
+        "example": "Captions where '$18,000' is bold and white against a dark background every time it appears."
+      },
+      {
+        "id": "t5",
+        "name": "Progress Counter",
+        "what": "A persistent counter in the corner showing the viewer where they are in a list (1/5, 2/5, etc.).",
+        "when": "Any listicle or step-by-step reel. Gives the viewer a reason to stay — they can see the end is coming.",
+        "how": "Create a text element in the top-left corner. Update the numerator at each cut. Keep it small (28–32pt), consistent position. Consider a subtle progress bar beneath it.",
+        "drives": ["watch_rate", "saves"],
+        "mistake": "Starting the counter at 0/5 or 1/5 and changing it one second into each beat. Update it on the cut, not after.",
+        "example": "Top-left '2/5' in small white text, updating to '3/5' exactly when the third tip starts."
+      }
+    ],
+
+    "audio_design": [
+      {
+        "id": "a1",
+        "name": "SFX on Every Cut",
+        "what": "A short sound effect (whoosh, snap, pop, click) on every hard visual cut.",
+        "when": "Jump cut series, speed tutorials, listicles — any reel with 5 or more cuts.",
+        "how": "Layer a 0.2s SFX clip at every cut point. Use different SFX for different cut types: whoosh for jump cuts, snap for text reveals, pop for number cards. Volume at 60–80% of the spoken voice level.",
+        "drives": ["watch_rate"],
+        "mistake": "Using the same SFX on every cut. Variety is what makes this feel like a produced video rather than an audio glitch.",
+        "example": "A speed tutorial where every jump cut has a whoosh and every text card has a pop."
+      },
+      {
+        "id": "a2",
+        "name": "Silence Punch",
+        "what": "Drop all audio — voice, music, SFX — for 0.3–0.5s immediately before a key revelation.",
+        "when": "Before the main payoff moment, the key number, or the punchline. The silence creates anticipation and makes the following word hit harder.",
+        "how": "Create a 0.3s gap in the audio track before the key line. Add a very subtle low-frequency hum if pure silence feels too abrupt. The spoken line after the silence should be the clearest in the whole reel.",
+        "drives": ["watch_rate", "comments"],
+        "mistake": "Using silence too early or too often. It works once per reel, used before the most important moment. Used twice, it telegraphs the structure.",
+        "example": "0.3s of silence before '...and that is when I lost $18,000.'"
+      },
+      {
+        "id": "a3",
+        "name": "Music Swell Payoff",
+        "what": "The background music volume rises from 20% to 60% at the payoff moment, then drops back for the CTA.",
+        "when": "Story arcs, before/after reveals, any moment designed to feel earned.",
+        "how": "Set background music to 15–20% throughout. At the payoff, raise to 50–60% over 0.5s. Hold for 2–3s. Drop back to 20% for the CTA. Original audio always above 100% — music is never louder than voice.",
+        "drives": ["follows", "shares"],
+        "mistake": "Letting the music overwhelm the spoken line. If anyone watching with sound cannot hear every word, the music is too loud.",
+        "example": "An emotional story beat where the music swells as the creator reveals the outcome."
+      },
+      {
+        "id": "a4",
+        "name": "Audio-Visual Sync",
+        "what": "Every sound effect and music cue lands on a visual cut, not before it and not after.",
+        "when": "Every reel, as a quality standard. If the SFX is 2 frames off from the cut, the edit feels amateur.",
+        "how": "After placing all SFX, zoom the timeline to frame level and slide each SFX to land exactly on frame 1 of the new clip. Render a test export at 1080p and watch it at 1.5x speed to feel the sync.",
+        "drives": ["watch_rate"],
+        "mistake": "Placing SFX by ear without zooming the timeline. Ear-placed SFX is consistently 2–5 frames early or late.",
+        "example": "Every snap sound landing on frame 1 of its corresponding text reveal."
+      }
+    ],
+
+    "visual_structures": [
+      {
+        "id": "v1",
+        "name": "Overlay Stack",
+        "what": "Three layers visible simultaneously: face cam (small, corner), screen recording (large, background), and text annotation (foreground).",
+        "when": "Screen Evidence archetype, any reel where you are showing a tool, platform, or document while explaining it.",
+        "how": "Layer order: screen recording fills the frame → face cam as a circle or rounded rectangle in top-left corner (20% of frame width) → text annotations on top. Face cam should stay in the safe zone (y: 230–600 on a 1920px frame).",
+        "drives": ["saves", "follows"],
+        "mistake": "Making the face cam too large. It should be a companion, not a competitor. If the face cam is more than 25% of the frame, it fights the screen recording for attention.",
+        "example": "Instagram insights full-screen, creator's face in the top-left corner, animated arrow pointing to the follower count."
+      },
+      {
+        "id": "v2",
+        "name": "Reaction Sandwich",
+        "what": "Content beat → genuine face cam reaction shot (0.5–1.5s) → back to content. The reaction is always unscripted.",
+        "when": "Hot Takes, story arcs, any reel where your genuine reaction is part of the hook. Works best at the most surprising or ridiculous beat.",
+        "how": "Film reaction clips separately after reviewing the content you are reacting to. Insert the reaction clip between two content beats at the most emotionally loaded moment. No text on the reaction clip — the face is the text.",
+        "drives": ["follows", "comments"],
+        "mistake": "Scripting the reaction. The reaction sandwich works because it is real. A performed reaction lands as cringe the moment it appears.",
+        "example": "A creator cutting to a 0.7s shot of their own disbelieving face after showing a client's unreasonable request."
+      },
+      {
+        "id": "v3",
+        "name": "Split Screen",
+        "what": "The frame is divided in half: before on the left, after on the right, running simultaneously or alternating.",
+        "when": "Before/after transformations, comparisons, 'this vs. that' arguments.",
+        "how": "Film both clips at the same focal length and framing. In the editor: scale each to 50% width, position left at x=0, right at x=540 (for 1080px wide). Add a 2–4px divider line in brand colour. Label each half in the top corner.",
+        "drives": ["shares", "comments"],
+        "mistake": "Mismatched framing between the two sides. If the before is a wide shot and the after is a close-up, the comparison is visually incoherent.",
+        "example": "Left side: original caption. Right side: edited caption. Same grey background. Text-only format."
+      }
+    ]
+  },
+
+  "edit_research_signals": {
+    "note": "What to look for when analysing viral edits in the niche. Each signal is a question to answer for every top-performing reel in the research batch.",
+    "signals": [
+      {"signal": "First frame type",       "question": "Is the first frame a text card, a screen recording, a face cam zoom, or B-roll?"},
+      {"signal": "Cut rate",               "question": "How many visual cuts in the first 10 seconds? Count them."},
+      {"signal": "B-roll ratio",           "question": "What percentage of the reel is not face cam? Screen recordings, props, hands, etc."},
+      {"signal": "Text density",           "question": "How many text cards appear per 10 seconds?"},
+      {"signal": "SFX presence",           "question": "Are there sound effects on cuts? Is there background music?"},
+      {"signal": "Loop structure",         "question": "Does the last frame match or echo the first frame?"},
+      {"signal": "Archetype",              "question": "Which of the 8 archetypes does this edit closest resemble?"},
+      {"signal": "Attention interrupt",    "question": "How many times in the first 10 seconds does the visual change unexpectedly (new shot type, text card, zoom)?"},
+      {"signal": "CTA style",              "question": "How is the CTA shown — spoken only, text card, or both?"},
+      {"signal": "Caption style",          "question": "Are captions burned in? Are key words highlighted?"}
+    ]
+  }
+}
