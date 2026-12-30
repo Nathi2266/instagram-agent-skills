@@ -5,7 +5,8 @@ description: >-
   for a music artist or producer: reels built on their own songs, talk-to-camera
   comedy and studio split-screens, nine music hook formulas (#27 to #35),
   captions and stories that send people to Spotify, a release-rotation week and
-  an artist profile rubric. Use when voice.md says the account is a music
+  an artist profile rubric, and the UMB logo in the footer of every video it
+  edits. Use when voice.md says the account is a music
   account, or when the user is an artist, producer or DJ and asks for a reel,
   plan, caption, story, profile fix or "what's working in Amapiano / my genre".
 ---
@@ -32,6 +33,8 @@ lexicon.json       song titles, scene words, places, local words, comedy
                    tension. Used by hookscore.py --music and swipe.py --music.
                    Add every new song title to "songs".
 rubric-artist.json the ig-profile rubric for an artist (100 points)
+brand/             the UMB logo: umb_logo.png (original), umb_logo_white.png
+                   (the footer version) and add_logo.py, which puts it on a video
 ```
 
 ```bash
@@ -124,6 +127,44 @@ many reels use the sound; that number is worth more than its views.
 **`/ig-human`** works as is.
 - The slop lexicon is English, so isiZulu and slang pass through untouched. Do not "correct" them.
 - `detect.py` will read a mixed-language line as unusual vocabulary. Trust the artist's own phrasing over the VOICE score.
+
+## The UMB logo on every video
+
+Every video this pack edits for Black Element carries the UMB (Unique Boy
+Music) logo, so viewers learn to recognise his visuals. No exceptions: reels,
+recuts, repurposed clips, story videos.
+
+- **Where:** the footer, bottom middle of the frame, on every frame from the
+  first to the last.
+- **Which file:** `brand/umb_logo_white.png`, the logo in white with a soft
+  shadow. The original in `brand/umb_logo.png` is black, and black disappears
+  over the dark chair, desk and speakers at the bottom of the studio shots.
+  Use the black one only if the user asks for it.
+- **Size and position:** about 15% of the frame wide, bottom edge about 3% of
+  the frame height above the bottom. On a 1080x1920 reel that is 158x118 with
+  its bottom at y=1860.
+- **How:** add it as the last step, after the edit is final and before export:
+
+  ```bash
+  python3 "${CLAUDE_SKILL_DIR}/brand/add_logo.py" edit.mp4 final.mp4
+  ```
+
+  The script scales the logo to the video's width and copies the audio as it
+  is. Never stamp it twice: if a video needs changes after the logo went on,
+  re-export the clean edit and add the logo again.
+- **Keep text clear of it:** on-screen text cards stay above y=1440 on a
+  1920-tall frame, so the logo never sits under a caption card.
+- **Tell the user once** that Instagram lays the username, caption and song
+  name over the bottom of a reel, so in the feed the footer logo sits partly
+  under that text. It shows in full when paused, full screen and in the grid.
+
+The same edits are exported **silent** unless the user asks otherwise: they
+add the song from Instagram's music picker so the "Black Element · Song"
+label is tappable. Give them the start time in the song that the cuts were
+timed to.
+
+If the logo file is missing, ask for it before exporting; never export a
+Black Element video without it.
 
 ## Never
 

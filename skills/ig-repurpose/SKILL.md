@@ -84,5 +84,8 @@ Say "write Tuesday" and I will draft it.
 ```
 
 Then draft on request, one at a time, each through `/ig-reel` and `/ig-human`.
+For a music account, every clip you cut from the source gets the UMB logo in
+the footer before export (`../ig-music/brand/add_logo.py`; see
+`../ig-music/SKILL.md`).
 Do not dump four finished scripts at once. They will all sound the same and the
 user will shoot none of them.

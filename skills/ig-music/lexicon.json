@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "note": "Read by `hookscore.py --music` and `swipe.py --music`. The core scorer rewards numbers, money and negation, which is right for a talking-head business reel and wrong for music: 'New Age Soundcheck' and 'POV: my roommate practicing for his gig' have none of those and both beat their accounts more than ten times. In music mode these words count as concrete (`scene`, `places`, `local`) or as tension (`tension`). Add your own song titles to `songs` and your collaborators to `people`; they count as concrete too. Edit freely.",
-  "songs": ["Wololo", "Tip Toe"],
-  "people": ["Black Element", "moshkha"],
+  "songs": ["Time to Play", "A45", "Sgijima", "Wololo", "DRC", "Late Thoughts", "Unique_1", "Hub_Way", "For You", "Tenderizer", "Unique_III", "Make Noise", "Under The Sun", "Mas'fika", "Tip Toe", "Be Yours", "Gemini Sax"],
+  "people": ["Black Element", "moshkha", "Mpushka 925", "TMS Musiq", "SOULWXVE", "TaiQular", "Official Bade Rsa", "Mthumachie", "KyD", "Unique Boy Music"],
   "scene": [
     "amapiano", "piano", "log drum", "logdrum", "private school", "sgija", "3 step", "gqom", "kwaito",
     "fl studio", "ableton", "daw", "piano roll", "preset", "midi", "808", "bassline", "shaker", "vocal chop",
@@ -14,7 +14,8 @@
   "places": [
     "mzansi", "sa", "south africa", "jozi", "joburg", "johannesburg", "pitori", "pretoria", "midrand", "soweto",
     "durban", "kasi", "ekasi", "township", "tembisa", "alex", "mamelodi", "soshanguve", "kzn", "gauteng", "limpopo",
-    "cape town", "ekhaya", "taxi", "spaza", "shisanyama", "tavern", "groove"
+    "cape town", "ekhaya", "taxi", "spaza", "shisanyama", "tavern", "groove",
+    "yfm", "gagasi", "jozi fm", "kasi got talent"
   ],
   "local": [
     "eish", "yoh", "yho", "haibo", "sharp", "sho", "aweh", "heita", "mara", "manje", "kanti", "shame", "lekker",

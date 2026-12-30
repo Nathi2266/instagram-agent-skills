@@ -463,6 +463,9 @@ the other thirteen; it tells them what to do differently when `voice.md` says
 - **Music versions of the plan, caption, story and profile skills:** a weekly
   focus-song rotation, captions that name the song and send people to Spotify,
   release stories, and an artist profile rubric.
+- **The UMB logo on every edited video:** footer, bottom middle, white with a
+  soft shadow. The files and `add_logo.py` live in
+  [`skills/ig-music/brand/`](skills/ig-music/brand/).
 - **A music voice template:** [`templates/voice-music.md`](templates/voice-music.md).
 
 Without `voice.md` saying it is a music account, nothing in the core pack
